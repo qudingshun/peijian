@@ -48,7 +48,7 @@ import com.peijian.pda.ui.screen.StocktakeScreen
 import com.peijian.pda.ui.screen.SyncScreen
 
 enum class Screen(val title: String) {
-    HOME("配件管理"),
+    HOME("配件库管理"),
     DASHBOARD("数据看板"),
     OUTBOUND("扫码出库"),
     STOCKTAKE("库存盘点"),
