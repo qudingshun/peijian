@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==========================================
-echo   配件管理 - 电脑端同步服务
+echo   配件库管理 - 电脑端同步服务
 echo ==========================================
 
 if not exist ".venv\Scripts\python.exe" (

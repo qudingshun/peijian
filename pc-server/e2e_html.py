@@ -65,7 +65,7 @@ def main():
         check("二维码 img src 的 code 做了 URL 编码", "%3C" in labels_qr_html and "%26" in labels_qr_html)
 
         print("2) 首页转义")
-        check("页面正常返回", "<title>配件管理 · 同步服务</title>" in index_html)
+        check("页面正常返回", "<title>配件库管理 · 同步服务</title>" in index_html)
         check("注入的 onerror 图片未原样出现", "<img src=x onerror" not in index_html)
         check("源表字段被转义", "&lt;img src=x onerror=alert(1)&gt;" in index_html)
         check("导入结果里的 script 被转义", "&lt;script&gt;bad()&lt;/script&gt;" in index_html)

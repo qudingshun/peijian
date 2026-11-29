@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-配件管理 · 电脑端同步服务
+配件库管理 · 电脑端同步服务
 
 职责：
   1. 读取「配件记录.xlsx / 打包记录」，按箱建库（自动处理合并单元格）
@@ -637,7 +637,7 @@ def reconcile_diff(server_boxes: list[dict], reported: list[dict]) -> dict:
 
 # ---------------------------------------------------------------- Web
 
-app = FastAPI(title="配件管理同步服务", version=VERSION)
+app = FastAPI(title="配件库管理同步服务", version=VERSION)
 init_db()
 
 
@@ -1118,7 +1118,7 @@ def index(request: Request):
     source_html = esc(source or "未找到")
     report_html = esc(json.dumps(report, ensure_ascii=False))
     return HTMLResponse(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>配件管理 · 同步服务</title>
+<title>配件库管理 · 同步服务</title>
 <style>
 body{{font-family:system-ui,"Microsoft YaHei";background:#f6f7fb;margin:0;color:#222}}
 .wrap{{max-width:900px;margin:0 auto;padding:20px}}
@@ -1130,7 +1130,7 @@ code{{background:#eef3fb;padding:2px 6px;border-radius:4px;font-size:12px}}
 a.btn,button{{display:inline-block;background:#1565C0;color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:13px;border:0;cursor:pointer;margin:2px}}
 a.sec{{background:#fff;color:#1565C0;border:1px solid #1565C0}}
 </style></head><body><div class="wrap">
-<h1>配件管理 · 电脑端同步服务</h1>
+<h1>配件库管理 · 电脑端同步服务</h1>
 <div class="card">
   <div class="row">
     <div><div class="k">{total}</div><div class="l">总箱数</div></div>
