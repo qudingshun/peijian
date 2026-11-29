@@ -31,7 +31,7 @@ import com.peijian.pda.ui.Screen
 /**
  * 首页：居中展示应用名与版本。
  * 主入口为全宽大按钮（数据看板 / 扫码出库 / 库存盘点 / 记录查询），
- * 次级入口为描边按钮（数据同步 / 导出报表 / 设置）。
+ * 次级入口为描边按钮（数据同步 / 导出报表 / 设置），底部固定版权/版本行。
  */
 @Composable
 fun HomeScreen(vm: AppViewModel, onNavigate: (Screen) -> Unit, onSettings: () -> Unit) {
@@ -41,42 +41,59 @@ fun HomeScreen(vm: AppViewModel, onNavigate: (Screen) -> Unit, onSettings: () ->
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
-        Text(stringResource(R.string.app_name), fontSize = 40.sp, fontWeight = FontWeight.Bold)
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 36.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(stringResource(R.string.app_name), fontSize = 40.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "v${BuildConfig.VERSION_NAME}",
+                fontSize = 16.sp,
+                color = Color.Gray
+            )
+            Spacer(Modifier.height(18.dp))
+
+            // 主入口
+            HomeMainButton("数据看板") { onNavigate(Screen.DASHBOARD) }
+            Spacer(Modifier.height(12.dp))
+            HomeMainButton("扫码出库") { onNavigate(Screen.OUTBOUND) }
+            Spacer(Modifier.height(12.dp))
+            HomeMainButton("库存盘点") { onNavigate(Screen.STOCKTAKE) }
+            Spacer(Modifier.height(12.dp))
+            HomeMainButton("记录查询") { onNavigate(Screen.RECORDS) }
+
+            Spacer(Modifier.height(18.dp))
+
+            // 次级入口
+            HomeSubButton("数据同步") { onNavigate(Screen.SYNC) }
+            Spacer(Modifier.height(10.dp))
+            HomeSubButton("导出报表") { onNavigate(Screen.EXPORT) }
+            Spacer(Modifier.height(10.dp))
+            HomeSubButton("设置") { onSettings() }
+
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "本机在库 $stockBoxes 箱 · 数据版本 ${settings.lastRev}",
+                fontSize = 13.sp,
+                color = Color.Gray
+            )
+        }
+
+        // 版权/版本行固定在首页最下方，不随内容滚动
         Text(
-            "v${BuildConfig.VERSION_NAME}",
-            fontSize = 16.sp,
-            color = Color.Gray
-        )
-        Spacer(Modifier.height(18.dp))
-
-        // 主入口
-        HomeMainButton("数据看板") { onNavigate(Screen.DASHBOARD) }
-        Spacer(Modifier.height(12.dp))
-        HomeMainButton("扫码出库") { onNavigate(Screen.OUTBOUND) }
-        Spacer(Modifier.height(12.dp))
-        HomeMainButton("库存盘点") { onNavigate(Screen.STOCKTAKE) }
-        Spacer(Modifier.height(12.dp))
-        HomeMainButton("记录查询") { onNavigate(Screen.RECORDS) }
-
-        Spacer(Modifier.height(18.dp))
-
-        // 次级入口
-        HomeSubButton("数据同步") { onNavigate(Screen.SYNC) }
-        Spacer(Modifier.height(10.dp))
-        HomeSubButton("导出报表") { onNavigate(Screen.EXPORT) }
-        Spacer(Modifier.height(10.dp))
-        HomeSubButton("设置") { onSettings() }
-
-        Spacer(Modifier.height(10.dp))
-        Text(
-            "本机在库 $stockBoxes 箱 · 数据版本 ${settings.lastRev}",
-            fontSize = 13.sp,
-            color = Color.Gray
+            "@qudings 2026.11.26  v${BuildConfig.VERSION_NAME}",
+            fontSize = 11.sp,
+            color = Color(0xFF9E9E9E),
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(top = 8.dp, bottom = 4.dp)
         )
     }
 }
